@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="rapiddata.khdaemailcenterwidget.KHDAEmailCenterWidget" pluginWidget="true" needsEntityContext="false" offlineCapable="false"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>KHDA Email Hub Widget</name>
+    <description>Complete email center UI. All entity names and XPath in entityConfig.ts. Only action props needed.</description>
+    <icon/>
+    <properties>
+        <!-- ==================== SCREEN MODE ==================== -->
+        <propertyGroup caption="Screen Mode">
+            <property key="screenMode" type="enumeration" defaultValue="Master">
+                <caption>Screen Mode</caption>
+                <description>Master: full email hub with Assigned to Me tab. Partner/Project: read-only filtered by context entity.</description>
+                <enumerationValues>
+                    <enumerationValue key="Master">Master</enumerationValue>
+                    <enumerationValue key="Partner">Partner</enumerationValue>
+                    <enumerationValue key="Project">Project</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="contextObject" type="datasource" isList="true" required="false">
+                <caption>Context Object</caption>
+                <description>The Partner or Project object to filter emails by. Required for Partner and Project modes. Configure a datasource that returns the context entity.</description>
+            </property>
+        </propertyGroup>
+
+        <!-- ==================== ACTIONS ==================== -->
+        <propertyGroup caption="Actions">
+            <property key="actionRefreshInbox" type="action" required="false">
+                <caption>Refresh Inbox</caption>
+                <description>Action to refresh/sync emails from server</description>
+            </property>
+            <property key="actionOpenEmail" type="action" required="false">
+                <caption>Open Email</caption>
+                <description>Action triggered when an email is selected (e.g. mark as read)</description>
+            </property>
+            <property key="actionSaveDraft" type="action" required="false">
+                <caption>Save Draft</caption>
+                <description>Action to save the current draft</description>
+            </property>
+            <property key="actionSendEmail" type="action" required="false">
+                <caption>Send Email</caption>
+                <description>Action to send the composed email</description>
+            </property>
+            <property key="actionLabelEmail" type="action" required="false">
+                <caption>Label Email</caption>
+                <description>Action to assign a label to an email</description>
+            </property>
+            <property key="actionUnlabelEmail" type="action" required="false">
+                <caption>Unlabel Email</caption>
+                <description>Action to remove a label from an email</description>
+            </property>
+            <property key="actionDownloadAttachment" type="action" required="false">
+                <caption>Download Attachment</caption>
+                <description>Action to download a specific attachment</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>
